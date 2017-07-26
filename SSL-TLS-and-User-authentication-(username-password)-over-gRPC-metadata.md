@@ -2,10 +2,10 @@ We’ll generate self-signed Root CA certificate to sign client and router certi
 
 # Self-Signed Root CA
 
-`1. Generate CA key`
+1. Generate CA key
 `openssl genrsa -out CA/RootCA.key 2048`
 
-`2. Generate self-signed CA cert (CN=Self Signed Root CA)`
+2. Generate self-signed CA cert (CN=Self Signed Root CA)
 `openssl req -x509 -new -key CA/RootCA.key -days 3650 -out CA/RootCA.crt`
 
 Note: This command will prompt you many times to get answers. You can ignore most of them by pressing enter except one. For below question enter 
