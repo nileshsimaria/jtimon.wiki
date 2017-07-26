@@ -86,10 +86,10 @@ commit
 Use following (replace values as your need) JSON file on server side to start collector.
 <pre>
 {
-    "host": "10.49.114.148",
+    "host": "IP-of-Router",
     "port": 50051,
-    "user": "regress",
-    "password": "MaRtInI",
+    "user": "user",
+    "password": "password",
     "cid": "cid-2",
     "tls" : {
         "clientcrt" : "172x/test-cert/client/client.crt",
