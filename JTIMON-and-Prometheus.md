@@ -61,3 +61,7 @@ ifl-in-mcast-pkts:/interfaces/interface/subinterfaces/subinterface/state/counter
 </pre>
 
 If JTIMON does not find mapping/alias, it would use the names of the path as received from JTI (it will replace '/' with '_').
+
+Below is from my run.
+
+![](file:///Users/nsimaria/Desktop/prom.png)
