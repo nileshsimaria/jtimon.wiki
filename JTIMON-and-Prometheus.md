@@ -40,6 +40,18 @@ Start Prometheus with the above config.
 Now, start JTIMON as shown below.
 <pre>
 $ ./jtimon-darwin-amd64 --prometheus --config ~/sample-config/r0edge.json --print --alias-file alias.txt
+
+where r0edge.json is following (you can add your path of interest)
+
+$ cat ~/sample-config/r0edge.json
+{
+    "host": "your-junos-ip-or-hostname",
+    "port": JSD-GRPC-Port-Number,
+    "paths": [{
+        "path": "/interfaces",
+        "freq": 4000
+    }]
+}
 </pre>
 
 Please chose right JTIMON binary as per OS on which you are running it. I am running it on Mac.
