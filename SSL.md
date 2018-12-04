@@ -73,7 +73,7 @@ root@172x:/var/tmp # ls -ltra
 set security pki ca-profile ca1 ca-identity caid1
 set security certificates local lcert load-key-file /var/tmp/router.pem
 commit
-run request security pki ca-certificate load ca-profile caprof1 filename /var/tmp/RootCA.crt
+run request security pki ca-certificate load ca-profile ca1 filename /var/tmp/RootCA.crt
 set system services extension-service request-response grpc ssl port 50051
 set system services extension-service request-response grpc ssl local-certificate lcert
 set system services extension-service request-response grpc ssl mutual-authentication certificate-authority ca1
@@ -83,7 +83,7 @@ commit
 
 ## Collector JSON file
 
-Use following (replace values as your need) JSON file on server side to start collector.
+Use following (replace values as your need) JSON file on the server side to start collector.
 <pre>
 {
     "host": "IP-of-Router",
@@ -109,14 +109,14 @@ Use following (replace values as your need) JSON file on server side to start co
     }]
 }
 </pre>
-Note: In case if you want to test only server side certification authentication then remove clientcrt and clientkey from above JSON file. In case if you want to do clear-test tests then remove entire “tls” section from above JSON file.
+Note: In case if you want to test only server-side certification authentication then remove clientcrt and clientkey from the above JSON file. In case if you want to do clear-test tests then remove the entire “tls” section from the above JSON file.
 
 # Go collector user authentication support for Junos 17.2X
 
-In 17.2X, Junos has a feature using which collector will pass username and password using gRPC metadata instead of Lego API LoginCheck(). To tell collector to use metadata is controlled by following entry in JSON file.
+In 17.2X, Junos has a feature using which collector will pass username and password using gRPC metadata instead of Lego API LoginCheck(). To tell the collector to use metadata is controlled by following entry in JSON file.
 
 
 "meta" : true | false
 
-true means use metadata and false means use existing LoginCheck(). Default is Meta false.
+true means use metadata and false means use existing LoginCheck(). The default is Meta false.
 
