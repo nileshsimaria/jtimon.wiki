@@ -39,7 +39,7 @@ Start Prometheus with the above config.
 
 Now, start JTIMON as shown below.
 <pre>
-$ ./jtimon-darwin-amd64 --prometheus --config ~/sample-config/r0edge.json --print --alias-file alias.txt
+$ ./jtimon-darwin-amd64 --prometheus --config ~/sample-config/r0edge.json --print
 
 where r0edge.json is following (you can add your path of interest)
 
@@ -50,16 +50,17 @@ $ cat ~/sample-config/r0edge.json
     "paths": [{
         "path": "/interfaces",
         "freq": 4000
-    }]
+    }],
+    "alias" : "tests/data/juniper-junos/alias/alias.txt"
 }
 </pre>
 
 Please chose right JTIMON binary as per OS on which you are running it. I am running it on Mac.
 
-alias-file is optional however, you can make use of it to give small aliases if you wish. You can provide the mapping as shown below.
+alias is optional. However, you can make use of it to give small aliases to a long paths, if you wish. You can provide the mapping as shown below.
 
 <pre>
-$ cat alias.txt
+$ cat tests/data/juniper-junos/alias/alias.txt
 ifd : /interfaces/interface/name
 physical_interface : /interfaces/interface/@name
 ifd-admin-status : /interfaces/interface/state/admin-status
@@ -72,6 +73,8 @@ ifl-in-ucast-pkts:/interfaces/interface/subinterfaces/subinterface/state/counter
 ifl-in-mcast-pkts:/interfaces/interface/subinterfaces/subinterface/state/counters/in-multicast-pkts
 </pre>
 
+So when device send /interfaces/interface/subinterfaces/subinterface/state/counters/in-unicast-pkts, it will use ifl-in-ucast-pkts and store it in Prometheus.
+ 
 If JTIMON does not find mapping/alias, it would use the names of the path as received from JTI (it will replace '/' with '_').
 
 Below is from my run.
