@@ -120,3 +120,7 @@ In 17.2X, Junos has a feature using which collector will pass username and passw
 
 true means use metadata and false means use existing LoginCheck(). The default is Meta false.
 
+Note : 
+If you hit "transport: authentication handshake failed: x509: certificate relies on legacy Common Name field, use SANs instead", you will need to regenerate your certs with SAN. From Go 1.15 onwards, just CN is not good enough.
+
+
