@@ -123,4 +123,16 @@ true means use metadata and false means use existing LoginCheck(). The default i
 Note : 
 If you hit "transport: authentication handshake failed: x509: certificate relies on legacy Common Name field, use SANs instead", you will need to regenerate your certs with SAN. From Go 1.15 onwards, just CN is not good enough.
 
+# CERTS with SAN
 
+**_Go version 1.15 onwards, certs require SAN. To generate certs with SAN, follow the sample procedure 'howto-certs-san/x.509-certs-with-san'. You can see the Makefile that generates certs with SAN. Please update values ca/ca.cnf, client/client.cnf, and router/router.cnf as you see fit._**
+
+```
+$ make read-router-crt | grep -A 1 Subject
+        Subject: C=US, ST=California, L=Sunnyvale, OU=Engineering, CN=router
+        Subject Public Key Info:
+            Public Key Algorithm: rsaEncryption
+--
+            X509v3 Subject Alternative Name:
+                DNS:router, DNS:router.englab.juniper.net, DNS:*.juniper.net
+```
