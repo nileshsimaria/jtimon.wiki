@@ -125,7 +125,7 @@ If you hit "transport: authentication handshake failed: x509: certificate relies
 
 # CERTS with SAN
 
-**_Go version 1.15 onwards, certs require SAN. To generate certs with SAN, follow the sample procedure 'howto-certs-san/x.509-certs-with-san'. You can see the Makefile that generates certs with SAN. Please update values ca/ca.cnf, client/client.cnf, and router/router.cnf as you see fit._**
+*_Go version 1.15 onwards, certs require SAN. To generate certs with SAN, follow the sample procedure 'howto-certs-san/x.509-certs-with-san'. You can see the Makefile that generates certs with SAN. Please update values ca/ca.cnf, client/client.cnf, and router/router.cnf as you see fit._*
 
 ```
 $ make read-router-crt | grep -A 1 Subject
